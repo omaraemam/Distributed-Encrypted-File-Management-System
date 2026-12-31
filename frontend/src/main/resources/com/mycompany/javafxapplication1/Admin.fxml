@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.mycompany.javafxapplication1.AdminController"
+      spacing="10" alignment="TOP_LEFT" prefWidth="900" prefHeight="560" style="-fx-padding: 12;">
+
+  <HBox spacing="10">
+    <Label text="Admin · Users" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+    <Pane HBox.hgrow="ALWAYS"/>
+    <Button text="Create User" onAction="#onCreateUser"/>
+    <Button text="Delete User" onAction="#onDeleteUser"/>
+    <Button text="Promote/Demote" onAction="#onPromoteDemote"/>
+    <Button text="Audit Log" onAction="#onViewAuditLog"/> <!-- NEW -->
+    <Button text="Refresh" onAction="#onRefresh"/>
+    <Button text="Close" onAction="#onClose"/>
+  </HBox>
+
+  <!-- Users table -->
+  <TableView fx:id="usersTable" prefHeight="480" VBox.vgrow="ALWAYS">
+    <!-- Your columns are created programmatically -->
+  </TableView>
+
+  <Label fx:id="statusLabel" text="" style="-fx-text-fill: #666;"/>
+</VBox>

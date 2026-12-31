@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/22"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.mycompany.javafxapplication1.FileManagerController"
+      spacing="12">
+
+    <children>
+
+        <!-- Title -->
+        <Label text="File Manager"
+               style="-fx-font-size: 18px; -fx-font-weight: bold;" />
+
+        <!-- Create by name -->
+        <GridPane hgap="8" vgap="8">
+            <columnConstraints>
+                <ColumnConstraints minWidth="120" halignment="RIGHT"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+
+            <Label text="New file name:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="fileNameField"
+                       promptText="e.g. demo.txt"
+                       GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        </GridPane>
+
+        <!-- Actions: Create / Refresh -->
+        <HBox spacing="10">
+            <Button text="Create" onAction="#onCreateFileClick" fx:id="createBtn"/>
+            <Button text="Refresh" onAction="#onRefreshClick"/>
+        </HBox>
+
+        <Separator/>
+
+        <!-- Files table -->
+        <Label text="Your files:"/>
+        <TableView fx:id="filesTable" prefHeight="220">
+            <columns>
+                <TableColumn fx:id="colId"       text="ID"        prefWidth="80"/>
+                <TableColumn fx:id="colName"     text="Name"      prefWidth="220"/>
+                <TableColumn fx:id="colSize"     text="Size (B)"  prefWidth="120"/>
+                <TableColumn fx:id="colUpdated"  text="Updated"   prefWidth="240"/>
+            </columns>
+        </TableView>
+
+        <!-- Actions for selected / opened file -->
+        <HBox spacing="10">
+            <Button text="Open"     onAction="#onOpenSelectedClick"/>
+            <Button text="Download" onAction="#onDownloadSelectedClick" fx:id="downloadBtn"/>
+            <Button text="Delete"   onAction="#onDeleteSelectedClick"   fx:id="deleteBtn"/>
+            <Button text="Save"     onAction="#onSaveClick"/>
+            <Button text="Upload"   onAction="#onUploadClick" fx:id="uploadBtn"/>            
+            <Button text="Share Center" onAction="#onOpenShareCenter"/>
+
+        </HBox>
+
+        <Separator/>
+
+        <Label text="Editor:"/>
+        <TextArea fx:id="editorArea" prefRowCount="18" wrapText="false"/>
+
+        <!-- Status + Logs -->
+        <Label fx:id="statusLabel" text="Ready."/>
+        <Label text="Responses / Logs:"/>
+        <TextArea fx:id="outputArea"
+                  prefRowCount="10"
+                  wrapText="true"
+                  editable="false"/>
+
+    </children>
+
+    <padding>
+        <Insets top="16" right="16" bottom="16" left="16"/>
+    </padding>
+</VBox>

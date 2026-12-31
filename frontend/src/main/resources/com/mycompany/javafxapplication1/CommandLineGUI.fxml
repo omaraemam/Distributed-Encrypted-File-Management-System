@@ -1,0 +1,46 @@
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.mycompany.javafxapplication1.CommandLineGUIController"
+      spacing="8" style="-fx-padding: 12;">
+
+    <children>
+
+        <Label text="Terminal (Emulated)"/>
+
+        <HBox spacing="6">
+            <children>
+                <Label text="›"/>
+                <TextField fx:id="commandField"
+                           HBox.hgrow="ALWAYS"
+                           promptText="Type a command, e.g., ls, mkdir docs, cp a.txt b.txt"/>
+                <Button text="Run" onAction="#onRun"/>
+                <Button text="Clear" onAction="#onClear"/>
+            </children>
+        </HBox>
+
+        <TextArea fx:id="outputArea"
+                  prefRowCount="18"
+                  wrapText="false"
+                  editable="false"
+                  style="-fx-font-family: 'Consolas', 'Monospaced';"/>
+
+        <HBox spacing="8">
+            <children>
+                <Label text="Sandbox:"/>
+                <Label fx:id="cwdLabel" style="-fx-font-family: 'Consolas', 'Monospaced';"/>
+                <Pane HBox.hgrow="ALWAYS"/>
+                <Button text="nano…" onAction="#onOpenNanoDialog"/>
+                <Button text="cd…" onAction="#onChangeDirDialog"/>
+            </children>
+        </HBox>
+
+    </children>
+</VBox>

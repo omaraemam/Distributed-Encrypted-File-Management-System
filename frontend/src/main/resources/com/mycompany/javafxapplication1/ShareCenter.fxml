@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/22"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.mycompany.javafxapplication1.ShareCenterController">
+
+    <top>
+        <HBox spacing="10">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <children>
+                <Label text="Share Center" style="-fx-font-size:18px; -fx-font-weight:bold;"/>
+                <Label text="·"/>
+                <Label fx:id="headerUserLabel" text=""/>
+            </children>
+        </HBox>
+    </top>
+
+    <center>
+        <TabPane fx:id="tabs" tabClosingPolicy="UNAVAILABLE">
+            <tabs>
+                <!-- ===================== TAB: Shared With Me ===================== -->
+                <Tab text="Shared with Me">
+                    <BorderPane>
+                        <padding>
+                            <Insets top="10" right="10" bottom="10" left="10"/>
+                        </padding>
+
+                        <top>
+                            <HBox spacing="10">
+                                <children>
+                                    <Button text="Refresh" onAction="#onRefreshSharedClick"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Label text="Actions:"/>
+                                    <Button text="Open"     onAction="#onOpenSharedClick"     fx:id="btnOpenShared"/>
+                                    <Button text="Download" onAction="#onDownloadSharedClick" fx:id="btnDownloadShared"/>
+                                    <Button text="Save"     onAction="#onSaveSharedClick"     fx:id="btnSaveShared"/>
+                                </children>
+                            </HBox>
+                        </top>
+
+                        <center>
+                            <TableView fx:id="sharedWithMeTable" prefHeight="320">
+                                <columns>
+                                    <TableColumn fx:id="colSwmId"         text="ID"          prefWidth="80"/>
+                                    <TableColumn fx:id="colSwmFilename"   text="Filename"    prefWidth="220"/>
+                                    <TableColumn fx:id="colSwmOwner"      text="Owner Email" prefWidth="220"/>
+                                    <TableColumn fx:id="colSwmCanRead"    text="Can Read"    prefWidth="90"/>
+                                    <TableColumn fx:id="colSwmCanWrite"   text="Can Write"   prefWidth="90"/>
+                                    <TableColumn fx:id="colSwmUpdated"    text="Updated"     prefWidth="180"/>
+                                </columns>
+                            </TableView>
+                        </center>
+
+                            <bottom>
+                                <VBox spacing="6">
+                                    <padding>
+                                        <Insets top="10" right="10" bottom="10" left="10"/>
+                                    </padding>
+                                    <children>
+                                        <Label fx:id="statusShared" text=""/>
+                                        <Label text="File Content:"/>
+                                        <TextArea fx:id="sharedContentArea"
+                                                  prefRowCount="14"
+                                                  wrapText="true"/>
+                                        <Label text="Logs:"/>
+                                        <TextArea fx:id="logShared" prefRowCount="6" wrapText="true" editable="false"/>
+                                    </children>
+                                </VBox>
+                            </bottom>
+                    </BorderPane>
+                </Tab>
+
+                <!-- ===================== TAB: Manage Shares ===================== -->
+                <Tab text="Manage Shares">
+                    <BorderPane>
+                        <padding>
+                            <Insets top="10" right="10" bottom="10" left="10"/>
+                        </padding>
+
+                        <top>
+                            <HBox spacing="10">
+                                <children>
+                                    <Button text="Refresh" onAction="#onRefreshOwnedClick"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Label text="Choose one of your files, then grant or revoke shares below."/>
+                                </children>
+                            </HBox>
+                        </top>
+
+                        <center>
+                            <SplitPane orientation="VERTICAL">
+                                <items>
+                                    <!-- Owned files -->
+                                    <VBox spacing="6">
+                                        <children>
+                                            <Label text="My Files"/>
+                                            <TableView fx:id="ownedFilesTable" prefHeight="200">
+                                                <columns>
+                                                    <TableColumn fx:id="colOwnId"      text="ID"        prefWidth="80"/>
+                                                    <TableColumn fx:id="colOwnName"    text="Filename"  prefWidth="240"/>
+                                                    <TableColumn fx:id="colOwnSize"    text="Size (B)"  prefWidth="120"/>
+                                                    <TableColumn fx:id="colOwnUpdated" text="Updated"   prefWidth="200"/>
+                                                </columns>
+                                            </TableView>
+                                        </children>
+                                    </VBox>
+
+                                    <!-- Current shares for selected file -->
+                                    <VBox spacing="6">
+                                        <children>
+                                            <HBox spacing="10">
+                                                <children>
+                                                    <Label text="Current Shares for:"/>
+                                                    <Label fx:id="selectedOwnedFileLabel" text="(none)"/>
+                                                    <Region HBox.hgrow="ALWAYS"/>
+                                                    <Button text="Refresh shares" onAction="#onRefreshSharesForOwnedClick"/>
+                                                </children>
+                                            </HBox>
+
+                                            <TableView fx:id="currentSharesTable" prefHeight="180">
+                                                <columns>
+                                                    <TableColumn fx:id="colShareUserId"   text="User ID" prefWidth="280"/>                                                    
+                                                     <TableColumn fx:id="colShareEmail"   text="User Email" prefWidth="240"/>
+                                                    <TableColumn fx:id="colShareRead"    text="Can Read"   prefWidth="100"/>
+                                                    <TableColumn fx:id="colShareWrite"   text="Can Write"  prefWidth="100"/>
+                                                    <TableColumn fx:id="colShareCreated" text="Shared At"  prefWidth="180"/>
+                                                </columns>
+                                            </TableView>
+
+                                            <Separator/>
+
+                                            <!-- Grant / Update / Revoke form (by user ID) -->
+                                            <GridPane hgap="8" vgap="8">
+                                                <columnConstraints>
+                                                    <ColumnConstraints minWidth="120" halignment="RIGHT"/>
+                                                    <ColumnConstraints hgrow="ALWAYS"/>
+                                                </columnConstraints>
+                                                <children>
+                                                    <Label text="Target user ID:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                                    <TextField fx:id="targetUserIdField" promptText="e.g. 7" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                                                    <Label text="Permissions:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                                    <HBox spacing="12" GridPane.rowIndex="1" GridPane.columnIndex="1">
+                                                        <children>
+                                                            <CheckBox fx:id="chkRead"  text="Read"/>
+                                                            <CheckBox fx:id="chkWrite" text="Write"/>
+                                                        </children>
+                                                    </HBox>
+
+                                                    <Label text="Actions:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                                                    <HBox spacing="10" GridPane.rowIndex="2" GridPane.columnIndex="1">
+                                                        <children>
+                                                            <Button text="Grant / Update" onAction="#onGrantShareClick"/>
+                                                            <Button text="Revoke"         onAction="#onRevokeShareClick"/>
+                                                        </children>
+                                                    </HBox>
+                                                </children>
+                                            </GridPane>
+                                        </children>
+                                    </VBox>
+                                </items>
+                            </SplitPane>
+                        </center>
+
+                        <bottom>
+                            <VBox spacing="6">
+                                <padding>
+                                    <Insets top="10" right="10" bottom="10" left="10"/>
+                                </padding>
+                                <children>
+                                    <Label fx:id="statusOwned" text=""/>
+                                    <Label text="Logs:"/>
+                                    <TextArea fx:id="logOwned" prefRowCount="6" wrapText="true" editable="false"/>
+                                </children>
+                            </VBox>
+                        </bottom>
+                    </BorderPane>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+
+    <bottom>
+        <HBox spacing="10">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <children>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Close" onAction="#onCloseWindow"/>
+            </children>
+        </HBox>
+    </bottom>
+
+</BorderPane>

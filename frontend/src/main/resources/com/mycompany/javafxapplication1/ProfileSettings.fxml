@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.mycompany.javafxapplication1.ProfileSettingsController"
+            prefWidth="440.0" prefHeight="380.0">
+
+    <children>
+        <VBox spacing="16.0"
+              AnchorPane.topAnchor="10.0"
+              AnchorPane.leftAnchor="10.0"
+              AnchorPane.rightAnchor="10.0"
+              AnchorPane.bottomAnchor="10.0">
+            <children>
+
+                <Label text="Profile Settings"
+                       style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+                <!-- Display name section -->
+                <TitledPane text="Display Name" expanded="true">
+                    <content>
+                        <VBox spacing="8.0">
+                            <children>
+                                <Label text="New display name"/>
+                                <TextField fx:id="displayNameField" promptText="Enter new display name"/>
+
+                                <HBox spacing="8.0" alignment="CENTER_LEFT">
+                                    <children>
+                                        <Button text="Save display name" onAction="#onSaveDisplayName"/>
+                                        <Label fx:id="nameStatus" textFill="#666666"/>
+                                    </children>
+                                </HBox>
+                            </children>
+                            <padding>
+                                <Insets top="10" right="10" bottom="10" left="10"/>
+                            </padding>
+                        </VBox>
+                    </content>
+                </TitledPane>
+
+                <!-- Password section -->
+                <TitledPane text="Change Password" expanded="false">
+                    <content>
+                        <VBox spacing="8.0">
+                            <children>
+                                <Label text="Current password"/>
+                                <PasswordField fx:id="currentPasswordField" promptText="Current password"/>
+
+                                <Label text="New password"/>
+                                <PasswordField fx:id="newPasswordField" promptText="New password"/>
+
+                                <Label text="Confirm new password"/>
+                                <PasswordField fx:id="confirmPasswordField" promptText="Confirm new password"/>
+
+                                <HBox spacing="8.0" alignment="CENTER_LEFT">
+                                    <children>
+                                        <Button text="Update password" onAction="#onSavePassword"/>
+                                        <Label fx:id="passwordStatus" textFill="#666666"/>
+                                    </children>
+                                </HBox>
+                            </children>
+                            <padding>
+                                <Insets top="10" right="10" bottom="10" left="10"/>
+                            </padding>
+                        </VBox>
+                    </content>
+                </TitledPane>
+
+                <!-- Footer -->
+                <HBox spacing="8.0" alignment="CENTER_RIGHT">
+                    <children>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button text="Close" onAction="#onClose"/>
+                    </children>
+                    <padding>
+                        <Insets top="6" right="0" bottom="0" left="0"/>
+                    </padding>
+                </HBox>
+
+            </children>
+        </VBox>
+    </children>
+</AnchorPane>
