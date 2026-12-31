@@ -1,0 +1,140 @@
+name: dockercompose
+services:
+  comp20081-files-container1:
+    container_name: comp20081-files-container1
+    hostname: comp20081-files-container1
+    image: pedrombmachado/simple-ssh-container:base
+    networks:
+      comp20081_network: null
+    ports:
+      - mode: ingress
+        target: 22
+        published: "4848"
+        protocol: tcp
+  comp20081-files-container2:
+    container_name: comp20081-files-container2
+    hostname: comp20081-files-container2
+    image: pedrombmachado/simple-ssh-container:base
+    networks:
+      comp20081_network: null
+    ports:
+      - mode: ingress
+        target: 22
+        published: "4849"
+        protocol: tcp
+  comp20081-files-container3:
+    container_name: comp20081-files-container3
+    hostname: comp20081-files-container3
+    image: pedrombmachado/simple-ssh-container:base
+    networks:
+      comp20081_network: null
+    ports:
+      - mode: ingress
+        target: 22
+        published: "4850"
+        protocol: tcp
+  comp20081-files-container4:
+    container_name: comp20081-files-container4
+    hostname: comp20081-files-container4
+    image: pedrombmachado/simple-ssh-container:base
+    networks:
+      comp20081_network: null
+    ports:
+      - mode: ingress
+        target: 22
+        published: "4851"
+        protocol: tcp
+  load-balancer:
+    command:
+      - sleep
+      - infinity
+    container_name: load-balancer
+    entrypoint:
+      - /bin/bash
+      - -lc
+    hostname: load-balancer
+    image: pedrombmachado/simple-ssh-container:base
+    networks:
+      comp20081_network: null
+    ports:
+      - mode: ingress
+        target: 22
+        published: "2222"
+        protocol: tcp
+      - mode: ingress
+        target: 1234
+        published: "1234"
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: C:\Users\OmarA\OneDrive\Desktop\docker compose\load_balancer_app
+        target: /home/ntu-user/app
+        bind:
+          create_host_path: true
+  mysql:
+    command:
+      - --default-authentication-plugin=caching_sha2_password
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_0900_ai_ci
+      - --log_bin_trust_function_creators=1
+    container_name: comp20081-mysql
+    environment:
+      MYSQL_DATABASE: cloud
+      MYSQL_PASSWORD: app_password_123
+      MYSQL_ROOT_PASSWORD: supersecure_root_pw
+      MYSQL_USER: app
+    healthcheck:
+      test:
+        - CMD
+        - mysqladmin
+        - ping
+        - -h
+        - localhost
+        - -uroot
+        - -psupersecure_root_pw
+      timeout: 5s
+      interval: 10s
+      retries: 10
+    image: mysql:8.0
+    networks:
+      comp20081_network: null
+    volumes:
+      - type: volume
+        source: mysql_data
+        target: /var/lib/mysql
+        volume: {}
+      - type: bind
+        source: C:\Users\OmarA\OneDrive\Desktop\docker compose\db\init
+        target: /docker-entrypoint-initdb.d
+        bind:
+          create_host_path: true
+  ntu-vm-comp20081:
+    container_name: ntu-vm-comp20081
+    hostname: ntu-vm-comp20081
+    image: pedrombmachado/ntu_lubuntu:comp20081
+    networks:
+      comp20081_network: null
+    ports:
+      - mode: ingress
+        target: 3389
+        published: "3390"
+        protocol: tcp
+      - mode: ingress
+        target: 22
+        published: "2022"
+        protocol: tcp
+    volumes:
+      - type: volume
+        source: docker_comp20081
+        target: /home/ntu-user/NetBeansProjects
+        volume: {}
+networks:
+  comp20081_network:
+    name: dockercompose_comp20081_network
+    driver: bridge
+volumes:
+  docker_comp20081:
+    name: dockercompose_docker_comp20081
+  mysql_data:
+    name: dockercompose_mysql_data

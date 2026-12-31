@@ -1,0 +1,21 @@
+FROM eclipse-temurin:17-jre
+
+WORKDIR /app
+COPY lib ./lib
+COPY src ./src
+COPY start.sh ./
+RUN chmod +x /app/start.sh
+
+# Create a data volume for files
+VOLUME ["/data"]
+
+ENV MQTT_BROKER=mqtt-broker \
+    MQTT_PORT=1883 \
+    LB_FILES_CREATE=lb/files/create \
+    LB_FILES_RESPONSE=lb/files/response \
+    PARTITION_BASE=/data/files \
+    PARTITION_MODE=single \
+    CHUNK_SIZE=1048576 \
+    STUB_SIZE_BYTES=0
+
+CMD ["/app/start.sh"]
